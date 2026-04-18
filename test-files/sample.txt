@@ -1,0 +1,51 @@
+👩‍⚕️ Register Page (30–40 sec)
+“This page allows new patients to create an account quickly and securely. It includes fields for full name, email, and password setup, along with options to agree to terms of service or create an account on behalf of a patient. The simple, step-by-step layout ensures accessibility and reduces signup errors — making it easy for both local and foreign users.”
+
+🔑 Login Page (30–40 sec)
+“The login page provides returning users with a clean interface to sign into their accounts. It includes email and password fields, a ‘keep me signed in’ option, and a link for forgotten passwords. The design follows the same visual consistency as the registration page, offering an intuitive and secure login experience.”
+
+👩‍💼 Patient Portal (1 min)
+“The Patient Portal gives personalized access to medical data. It displays general information such as age, blood group, and contact details, with quick links to download lab reports, view booking history, and regular checkups. The ‘Current Vitals’ section visually tracks health indicators like blood pressure and glucose levels, while the ‘Medical History’ records past consultations with doctors. This page focuses on empowering patients through transparency and easy access to their healthcare records.”
+
+🏠 Home Page (30–40 sec)
+“The home page of Ruhunu Hospital gives visitors a welcoming first impression with the tagline ‘Your Health, Our Priority.’ It provides quick access to key services like appointment booking, lab results, and PCR & RAT bookings. The section for top-rated doctors helps users find trusted specialists easily, while the ‘Why Choose Ruhunu Hospital’ and patient testimonials build trust and credibility. The layout maintains a professional medical tone with consistent green color themes for calmness and care.”
+
+📅 Appointment Booking Flow (1 min)
+“This section allows patients to conveniently book consultations. Users can search by branch, specialization, and doctor, view available time slots on a calendar, and confirm appointments by selecting payment methods. After booking, a confirmation popup appears, ensuring the process feels smooth and reliable. This feature simplifies hospital visits and encourages online engagement.”
+
+🧫 PCR & RAT Testing Home Page
+“This page provides clear information about COVID-19 testing services. It lists PCR and home-visit test options with transparent pricing. Users can see important notes such as drive-through availability and hotline details. The visuals and structure focus on clarity, trust, and accessibility for patients during critical times.”
+
+🧾 PCR Booking Form Page
+“The PCR Booking Form allows users to schedule their COVID-19 tests easily. The step-by-step form includes fields for personal information, doctor details, and appointment time. The top progress bar ensures users understand where they are in the booking process — making it user-friendly and transparent.”
+
+✅ PCR Booking Confirmation Page
+“After submitting the PCR form, users reach the confirmation page that clearly states ‘Your booking is successful!’ A download button allows them to get a receipt immediately. This final step ensures users have a smooth, reassuring, and complete online booking experience.”
+
+🏢 Corporate Profile Page (1 min)
+“The Corporate Profile page introduces the hospital’s legacy and guiding principles. It includes the hospital’s vision, mission, and milestones through an interactive history timeline. Visitors can also read the Chairman’s message and learn about the Board of Directors — building trust and demonstrating the hospital’s leadership and credibility.”
+
+🏥 Facilities Page (1 min)
+“The Facilities page highlights the hospital’s modern infrastructure. It showcases advanced surgical suites, diagnostic imaging centers, laboratories, and private patient rooms. Additionally, it lists insurance companies Ruhunu Hospital works with, helping patients understand the hospital’s trusted partnerships. The layout combines rich visuals and minimal text to convey professionalism and comfort.”
+
+🧑‍⚕️ Specialties & Services Page (1 min)
+“This page showcases Ruhunu Hospital’s wide range of medical specialties. Users can learn about emergency care, online consultations, and advanced lab services. The section highlights major departments like cardiology and pediatrics, ensuring patients can explore services according to their medical needs. The design balances visuals and text for clear, user-friendly navigation.”
+
+🧪 Laboratory Home Page
+“This page introduces the hospital’s advanced laboratory services. Users can learn about online appointment booking, online channeling, and diagnostic lab facilities. The clean layout and call-to-action buttons like ‘Get Quote’ and ‘Learn More’ make it easier for users to connect with lab professionals and access services instantly.”
+
+🔬 Laboratory Overview Page
+“The Laboratory Overview page gives a detailed insight into Ruhunu Hospital Diagnostics. It explains the lab’s mission, vision, and service quality, emphasizing accuracy and modern technology. The section on the RHD mobile app guides users to download and view reports online, while the Collecting Centers section makes it easy to locate nearby labs.”
+
+📍 Collecting Centers Page
+“This page displays all Ruhunu Hospital’s collecting centers across Sri Lanka. Each center includes the name, address, contact number, and a ‘Get Direction’ button linked to the map. The filter options for province and city help users find the nearest collection point quickly and efficiently.”
+
+👩‍⚕️ Careers Page
+“This page invites healthcare professionals to join Ruhunu Hospital’s growing team. It includes an online application form where candidates can submit their details and upload resumes directly. The page highlights the hospital’s vision to nurture passionate, skilled professionals and reflects the institution’s human-centered approach in healthcare.”
+
+📰 News List Page
+“The News List page keeps visitors informed about Ruhunu Hospital’s latest achievements and updates. Users can filter news by branch and duration, making it easier to find relevant stories. Each article card provides a short summary and a ‘Read More’ button, connecting users to detailed healthcare updates and hospital milestones.”
+
+❤️ CSR Programs Page
+“The CSR Programs page showcases Ruhunu Hospital’s community service initiatives. From medical camps and child health programs to national healthcare collaborations, it highlights the hospital’s commitment to social responsibility. Each section includes images, titles, and summaries that promote transparency and community engagement.”
+

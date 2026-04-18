@@ -1,0 +1,33 @@
+{
+  "name": "sqa-puppeteer-tests",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha tests --require tests/setup.js --reporter mochawesome",
+    "test:tc01": "mocha tests/TC01_Image_to_PDF.test.js --require tests/setup.js",
+    "test:tc02": "mocha tests/TC02_PDF_to_Word.test.js --require tests/setup.js",
+    "test:tc03": "mocha tests/TC03_Word_to_PDF.test.js --require tests/setup.js",
+    "test:tc04": "mocha tests/TC04_File_Type_Restriction.test.js --require tests/setup.js",
+    "test:tc05": "mocha tests/TC05_Large_File_Upload.test.js --require tests/setup.js",
+    "test:tc06": "mocha tests/TC06_PDF_Editor.test.js --require tests/setup.js",
+    "test:tc07": "mocha tests/TC07_Resize_Image.test.js --require tests/setup.js",
+    "test:tc08": "mocha tests/TC08_Batch_Resize_Images.test.js --require tests/setup.js",
+    "test:tc09": "mocha tests/TC09_Invalid_Dimensions_in_Bulk_Resize.test.js --require tests/setup.js",
+    "test:tc10": "mocha tests/TC10_Image_Enlarger.test.js --require tests/setup.js",
+    "test:tc11": "mocha tests/TC11_Image_Enlarger_MAX_Scale.test.js --require tests/setup.js",
+    "test:tc12": "mocha tests/TC12_Crop_WebP.test.js --require tests/setup.js",
+    "test:tc13": "mocha tests/TC13_GIF_Compressor.test.js --require tests/setup.js",
+    "test:tc14": "mocha tests/TC14_To_PNG_Image_Converter.test.js --require tests/setup.js",
+    "test:tc15": "mocha tests/TC15_Meme_Generator.test.js --require tests/setup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "",
+  "devDependencies": {
+    "mocha": "^11.7.5",
+    "mochawesome": "^7.1.4",
+    "puppeteer": "^24.40.0"
+  }
+}

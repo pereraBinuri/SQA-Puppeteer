@@ -1,0 +1,939 @@
+{
+  "stats": {
+    "suites": 15,
+    "tests": 15,
+    "passes": 13,
+    "pending": 0,
+    "failures": 2,
+    "start": "2026-04-09T18:02:29.093Z",
+    "end": "2026-04-09T18:04:38.360Z",
+    "duration": 129267,
+    "testsRegistered": 15,
+    "passPercent": 86.66666666666667,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ce211206-ec1f-475a-b8ae-a358d84d2206",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [
+        {
+          "title": "\"before all\" hook: beforeAll in \"{root}\"",
+          "fullTitle": "\"before all\" hook: beforeAll in \"{root}\"",
+          "timedOut": false,
+          "duration": 625,
+          "state": null,
+          "speed": null,
+          "pass": false,
+          "fail": false,
+          "pending": false,
+          "context": null,
+          "code": "this.timeout(60000);\nconst browser = await puppeteer.launch({ headless: false });\nconst page = await browser.newPage();\nglobal.browser = browser;\nglobal.page = page;\nconsole.log(\"🚀 Global browser launched\");",
+          "err": {},
+          "uuid": "b8534e5f-bd9a-4b33-a141-3ff18bf2c92d",
+          "parentUUID": "ce211206-ec1f-475a-b8ae-a358d84d2206",
+          "isHook": true,
+          "skipped": false
+        }
+      ],
+      "afterHooks": [
+        {
+          "title": "\"after all\" hook: afterAll in \"{root}\"",
+          "fullTitle": "\"after all\" hook: afterAll in \"{root}\"",
+          "timedOut": false,
+          "duration": 766,
+          "state": null,
+          "speed": null,
+          "pass": false,
+          "fail": false,
+          "pending": false,
+          "context": null,
+          "code": "this.timeout(60000); // ✅ FIX: increase timeout for closing browser\nawait global.browser.close();\n// console.log(\"Ignoring browser close error\");",
+          "err": {},
+          "uuid": "57d61f40-821d-46cc-84eb-769848dba3af",
+          "parentUUID": "ce211206-ec1f-475a-b8ae-a358d84d2206",
+          "isHook": true,
+          "skipped": false
+        }
+      ],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "04299890-6889-4baa-83a1-ef7036f548e6",
+          "title": "TC01 - Image to PDF Conversion",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC01_Image_to_PDF.test.js",
+          "file": "\\tests\\TC01_Image_to_PDF.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC01 - Image to PDF Conversion\"",
+              "fullTitle": "TC01 - Image to PDF Conversion \"before all\" hook in \"TC01 - Image to PDF Conversion\"",
+              "timedOut": false,
+              "duration": 11,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "05d1f842-e167-41d9-9baa-1628f7946b1e",
+              "parentUUID": "04299890-6889-4baa-83a1-ef7036f548e6",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should convert image to PDF and download file",
+              "fullTitle": "TC01 - Image to PDF Conversion should convert image to PDF and download file",
+              "timedOut": false,
+              "duration": 9407,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate via dropdown\n  await page.hover('text/Document Converter');\n  await page.waitForSelector('text/Image → PDF');\n  await page.click('text/Image → PDF');\n  console.log(\"Navigated to Image → PDF\");\n  // Step 3: Upload image\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(path.resolve('./test-files/sample.jpg'));\n  console.log(\"Image uploaded\");\n  // Step 4: Click Create PDF\n  await page.waitForSelector('text/Create PDF');\n  await page.click('text/Create PDF');\n  console.log(\"Create PDF clicked\");\n  // Step 5: Wait for auto-download\n  await new Promise(resolve => setTimeout(resolve, 7000));\n  // Step 6: Verify download\n  const files = fs.readdirSync(downloadPath);\n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC01_ImageToPDF.png',\n  });\n  console.log(\"📸 Screenshot captured\");\n  // Assertion (IMPORTANT)\n  assert.ok(files.length > 0, \"File not downloaded\");\n  console.log(\"✅ TC01 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC01_ImageToPDF_FAIL.png',\n  });\n  console.log(\"❌ TC01 FAIL\", err.message);\n  throw err; // important for Mochawesome\n}",
+              "err": {},
+              "uuid": "2d57f45a-9eef-4e5f-8ae0-35dc433de7da",
+              "parentUUID": "04299890-6889-4baa-83a1-ef7036f548e6",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2d57f45a-9eef-4e5f-8ae0-35dc433de7da"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 9407,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "9c9b9661-7838-4c97-a1d0-7b0c18d5ed75",
+          "title": "TC02 - PDF to Word Conversion",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC02_PDF_to_Word.test.js",
+          "file": "\\tests\\TC02_PDF_to_Word.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC02 - PDF to Word Conversion\"",
+              "fullTitle": "TC02 - PDF to Word Conversion \"before all\" hook in \"TC02 - PDF to Word Conversion\"",
+              "timedOut": false,
+              "duration": 6,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "5908d999-f4cb-44a2-89af-ff5d715563a9",
+              "parentUUID": "9c9b9661-7838-4c97-a1d0-7b0c18d5ed75",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should convert PDF to Word and download DOCX file",
+              "fullTitle": "TC02 - PDF to Word Conversion should convert PDF to Word and download DOCX file",
+              "timedOut": false,
+              "duration": 8271,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to PDF → Word\n  await page.hover('text/Document Converter');\n  await page.waitForSelector('text/PDF → Word');\n  await page.click('text/PDF → Word');\n  console.log(\"Navigated to PDF → Word\");\n  // Step 3: Upload PDF file\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(path.resolve('./test-files/sample.pdf'));\n  console.log(\"PDF uploaded\");\n  // Step 4: Click Convert\n  await page.waitForSelector('text/Convert to Word');\n  await page.click('text/Convert to Word');\n  console.log(\"Convert to Word clicked\");\n  // Step 5: Wait for auto-download\n  await new Promise(resolve => setTimeout(resolve, 7000));\n  // Step 6: Verify DOCX download\n  const files = fs.readdirSync(downloadPath);\n  const docxFile = files.find(file => file.endsWith('.docx'));\n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC02_PDF_to_Word.png',\n  });\n  console.log(\"📸 Screenshot captured\");\n  // Assertion\n  assert.ok(docxFile, \"DOCX file not downloaded\");\n  console.log(\"✅ TC02 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC02_PDF_to_Word_FAIL.png',\n  });\n  console.log(\"❌ TC02 FAIL\", err.message);\n  throw err; // required for Mochawesome\n}",
+              "err": {},
+              "uuid": "e3ec9061-cd9b-4830-a393-ae8855af52ef",
+              "parentUUID": "9c9b9661-7838-4c97-a1d0-7b0c18d5ed75",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e3ec9061-cd9b-4830-a393-ae8855af52ef"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 8271,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "ec32c129-b5cb-4d31-a1f1-a055e983221e",
+          "title": "TC03 - Word to PDF Conversion",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC03_Word_to_PDF.test.js",
+          "file": "\\tests\\TC03_Word_to_PDF.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC03 - Word to PDF Conversion\"",
+              "fullTitle": "TC03 - Word to PDF Conversion \"before all\" hook in \"TC03 - Word to PDF Conversion\"",
+              "timedOut": false,
+              "duration": 6,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "10bb5a2e-f0af-4f51-a382-dd9d7256351b",
+              "parentUUID": "ec32c129-b5cb-4d31-a1f1-a055e983221e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should convert Word to PDF and download file",
+              "fullTitle": "TC03 - Word to PDF Conversion should convert Word to PDF and download file",
+              "timedOut": false,
+              "duration": 8198,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Open dropdown\n  await page.hover('text/Document Converter');\n  await page.waitForSelector('text/Word → PDF');\n  await page.click('text/Word → PDF');\n  console.log(\"Navigated to Word → PDF\");\n  // Step 3: Upload DOCX file\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(path.resolve('./test-files/sample.docx'));\n  console.log(\"DOCX uploaded\");\n  await new Promise(resolve => setTimeout(resolve, 2000));\n  // Step 4: Click Convert\n  await page.waitForSelector('text/Convert to PDF', { visible: true });\n  const convertBtn = await page.$('text/Convert to PDF');\n  await page.evaluate(el => el.scrollIntoView(), convertBtn);\n  await new Promise(resolve => setTimeout(resolve, 1000));\n  await page.evaluate(el => el.click(), convertBtn);\n  console.log(\"Convert to PDF clicked\");\n  // Step 5: Wait for download (dynamic polling)\n  let downloadSuccess = false;\n  let downloadedFile = null;\n  for (let i = 0; i < 20; i++) {\n    const files = fs.readdirSync(downloadPath);\n    const pdf = files.find(file => file.endsWith('.pdf'));\n    if (pdf) {\n      downloadSuccess = true;\n      downloadedFile = pdf;\n      break;\n    }\n    await new Promise(resolve => setTimeout(resolve, 1000));\n  }\n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC03_Word_to_PDF.png',\n  });\n  console.log(\"📸 Screenshot captured\");\n  // Assertion\n  assert.ok(downloadSuccess, \"PDF file not downloaded\");\n  console.log(\"✅ TC03 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC03_Word_to_PDF_FAIL.png',\n  });\n  console.log(\"❌ TC03 FAIL\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "710cf5e1-5b01-4e10-90bd-cbdd48f4c833",
+              "parentUUID": "ec32c129-b5cb-4d31-a1f1-a055e983221e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "710cf5e1-5b01-4e10-90bd-cbdd48f4c833"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 8198,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "7235ece0-b78b-490c-b5f7-293718fb58fb",
+          "title": "TC04 - File Type Restriction (Image Upload)",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC04_File_Type_Restriction.test.js",
+          "file": "\\tests\\TC04_File_Type_Restriction.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should restrict file input to image types only",
+              "fullTitle": "TC04 - File Type Restriction (Image Upload) should restrict file input to image types only",
+              "timedOut": false,
+              "duration": 1596,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to Image → PDF\n  await page.hover('text/Document Converter');\n  await page.waitForSelector('text/Image → PDF');\n  await page.click('text/Image → PDF');\n  console.log(\"Navigated to Image → PDF\");\n  // Step 3: Check file input accept attribute\n  await page.waitForSelector('input[type=\"file\"]');\n  const acceptType = await page.$eval(\n    'input[type=\"file\"]',\n    el => el.getAttribute('accept')\n  );\n  console.log(\"Accept attribute:\", acceptType);\n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC04_FileTypeRestriction.png',\n  });\n  console.log(\"📸 Screenshot captured\");\n  // Step 4: Validate restriction (Assertion)\n  const isRestricted = acceptType && acceptType.includes('image');\n  assert.ok(isRestricted, \"File input does not restrict to image types\");\n  console.log(\"✅ TC04 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC04_FileTypeRestriction_FAIL.png',\n  });\n  console.log(\"❌ TC04 FAIL\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "90e48e3f-6d75-4884-a3d6-d8d3eac03e7e",
+              "parentUUID": "7235ece0-b78b-490c-b5f7-293718fb58fb",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "90e48e3f-6d75-4884-a3d6-d8d3eac03e7e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1596,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 20000
+        },
+        {
+          "uuid": "e3239264-c86c-40b0-9ded-5c7a7caf50a8",
+          "title": "TC05 - Large File Upload (>20MB)",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC05_Large_File_Upload.test.js",
+          "file": "\\tests\\TC05_Large_File_Upload.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC05 - Large File Upload (>20MB)\"",
+              "fullTitle": "TC05 - Large File Upload (>20MB) \"before all\" hook in \"TC05 - Large File Upload (>20MB)\"",
+              "timedOut": false,
+              "duration": 7,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "b4f3387d-7a02-4d67-af71-0522d3cd1217",
+              "parentUUID": "e3239264-c86c-40b0-9ded-5c7a7caf50a8",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should NOT allow PDF download for files larger than 20MB",
+              "fullTitle": "TC05 - Large File Upload (>20MB) should NOT allow PDF download for files larger than 20MB",
+              "timedOut": false,
+              "duration": 7159,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to Image → PDF\n  await page.hover('text/Document Converter');\n  await page.waitForSelector('text/Image → PDF');\n  await page.click('text/Image → PDF');\n  console.log(\"Navigated to Image → PDF\");\n  // Step 3: Upload large image\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/large-image.jpg')\n  );\n  console.log(\"Large file uploaded\");\n  await new Promise(resolve => setTimeout(resolve, 4000));\n  // Step 4: Click Create PDF\n  await page.waitForSelector('text/Create PDF', { visible: true });\n  const btn = await page.$('text/Create PDF');\n  await page.evaluate(el => el.scrollIntoView(), btn);\n  await new Promise(r => setTimeout(r, 1000));\n  await page.evaluate(el => el.click(), btn);\n  console.log(\"Create PDF clicked\");\n  // Step 5: Wait for download\n  let downloadSuccess = false;\n  let downloadedFile = null;\n  for (let i = 0; i < 20; i++) {\n    const files = fs.readdirSync(downloadPath);\n    const pdf = files.find(file => file.endsWith('.pdf'));\n    if (pdf) {\n      downloadSuccess = true;\n      downloadedFile = pdf;\n      break;\n    }\n    await new Promise(resolve => setTimeout(resolve, 1000));\n  }\n  // Assertion (NEGATIVE TEST)\n  assert.ok(!downloadSuccess, \"System allowed download for >20MB file\");\n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC05_Large_File.png',\n  });\n  console.log(\"📸 Screenshot captured\");\n  // // Assertion (NEGATIVE TEST)\n  // assert.ok(!downloadSuccess, \"System allowed download for >20MB file\");\n  console.log(\"✅ TC05 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC05_Large_File_FAIL.png',\n  });\n  console.log(\"❌ TC05 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {
+                "message": "AssertionError: System allowed download for >20MB file",
+                "estack": "AssertionError [ERR_ASSERTION]: System allowed download for >20MB file\n    at Context.<anonymous> (tests\\TC05_Large_File_Upload.test.js:91:14)",
+                "diff": "- false\n+ true\n"
+              },
+              "uuid": "2236c179-c3bd-4eb0-aa78-b55cf9b0986c",
+              "parentUUID": "e3239264-c86c-40b0-9ded-5c7a7caf50a8",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "2236c179-c3bd-4eb0-aa78-b55cf9b0986c"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 7159,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "071d94bb-a996-42d3-a86d-8ac33e4f5a37",
+          "title": "TC06 - PDF Editor Upload Validation",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC06_PDF_Editor.test.js",
+          "file": "\\tests\\TC06_PDF_Editor.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should upload PDF and validate file name in editor",
+              "fullTitle": "TC06 - PDF Editor Upload Validation should upload PDF and validate file name in editor",
+              "timedOut": false,
+              "duration": 8425,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Open Editor dropdown\n  await page.click('text/Editor');\n  await page.waitForSelector('text/PDF Editor');\n  await page.click('text/PDF Editor');\n  console.log(\"Navigated to PDF Editor\");\n  // Step 3: Upload PDF\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/sample.pdf')\n  );\n  console.log(\"PDF uploaded\");\n  // Wait for upload\n  await page.waitForFunction(() => {\n    const input = document.querySelector('input[type=\"file\"]');\n    return input && input.files.length > 0;\n  }, { timeout: 10000 });\n  await new Promise(resolve => setTimeout(resolve, 7000));\n  // Get uploaded file name\n  const uploadedFileName = await page.evaluate(() => {\n    const input = document.querySelector('input[type=\"file\"]');\n    return input && input.files.length > 0\n      ? input.files[0].name\n      : null;\n  });\n  // Assertion\n  assert.strictEqual(\n    uploadedFileName,\n    'sample.pdf',\n    \"File name validation failed\"\n  );\n  \n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC06_PDF_Editor.png',\n    fullPage: true\n  });\n  console.log(\"📸 Screenshot captured\");\n  console.log(\"✅ TC06 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC06_PDF_Editor_FAIL.png',\n    fullPage: true\n  });\n  console.log(\"❌ TC06 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "3d954db8-2bc0-4167-89a1-85c394118ddd",
+              "parentUUID": "071d94bb-a996-42d3-a86d-8ac33e4f5a37",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3d954db8-2bc0-4167-89a1-85c394118ddd"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 8425,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "28d4fffd-5cdf-4345-aa73-431edd8bdabc",
+          "title": "TC07 - Resize Image (800x600)",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC07_Resize_Image.test.js",
+          "file": "\\tests\\TC07_Resize_Image.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC07 - Resize Image (800x600)\"",
+              "fullTitle": "TC07 - Resize Image (800x600) \"before all\" hook in \"TC07 - Resize Image (800x600)\"",
+              "timedOut": false,
+              "duration": 3,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Create downloads folder if not exists\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nconst files = fs.readdirSync(downloadPath);\nfor (const file of files) {\n  const filePath = path.join(downloadPath, file);\n  fs.unlinkSync(filePath);\n}\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "82498c94-9e58-4e11-8f83-aa72beda5255",
+              "parentUUID": "28d4fffd-5cdf-4345-aa73-431edd8bdabc",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should resize image and download PNG file",
+              "fullTitle": "TC07 - Resize Image (800x600) should resize image and download PNG file",
+              "timedOut": false,
+              "duration": 11423,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open site\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to Resize → Resize Image\n  await page.click('text/Resize');\n  await page.waitForSelector('text/Resize Image');\n  await page.click('text/Resize Image');\n  console.log(\"Navigated to Resize Image\");\n  await new Promise(r => setTimeout(r, 3000));\n  // Step 3: Upload image\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/sample.jpg')\n  );\n  console.log(\"Image uploaded\");\n  // Step 4: Set width & height\n  await page.waitForSelector('input[type=\"number\"]');\n  const inputs = await page.$$('input[type=\"number\"]');\n  if (inputs.length < 2) {\n    throw new Error(\"Resize inputs not found\");\n  }\n  await inputs[0].click({ clickCount: 3 });\n  await inputs[0].type('800');\n  await inputs[1].click({ clickCount: 3 });\n  await inputs[1].type('600');\n  console.log(\"Dimensions set to 800x600\");\n  // Step 5: Uncheck \"Keep aspect\"\n  const checkbox = await page.$('input[type=\"checkbox\"]');\n  if (checkbox) {\n    const checked = await page.evaluate(el => el.checked, checkbox);\n    if (checked) await checkbox.click();\n  }\n  console.log(\"Aspect ratio unchecked\");\n  await new Promise(r => setTimeout(r, 2000));\n  // Step 6: Download resized image\n  const before = fs.readdirSync(downloadPath);\n  await page.evaluate(() => {\n    const btns = Array.from(document.querySelectorAll('button'));\n    const download = btns.find(b => b.innerText.includes('Download PNG'));\n    if (download) download.click();\n    else throw new Error(\"Download button not found\");\n  });\n  console.log(\"Download clicked\");\n  await new Promise(r => setTimeout(r, 5000));\n  const after = fs.readdirSync(downloadPath);\n  const newFiles = after.filter(f => !before.includes(f));\n  // Assertion\n  assert.ok(newFiles.length > 0, \"Download failed\");\n  \n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC07_Resize.png',\n  });\n  console.log(\"📸 Screenshot captured\");\n  console.log(\"Downloaded file:\", newFiles[0]);\n  console.log(\"✅ TC07 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC07_Resize_FAIL.png',\n  });\n  console.log(\"❌ TC07 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "d6a280d7-6d99-4b0d-99b4-0af995b149c0",
+              "parentUUID": "28d4fffd-5cdf-4345-aa73-431edd8bdabc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d6a280d7-6d99-4b0d-99b4-0af995b149c0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11423,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "a8a257ce-0476-4741-b4ba-680cdc98800a",
+          "title": "TC08 - Batch Resize Images (640x480)",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC08_Batch_Resize_Images.test.js",
+          "file": "\\tests\\TC08_Batch_Resize_Images.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC08 - Batch Resize Images (640x480)\"",
+              "fullTitle": "TC08 - Batch Resize Images (640x480) \"before all\" hook in \"TC08 - Batch Resize Images (640x480)\"",
+              "timedOut": false,
+              "duration": 5,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Create folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nconst oldFiles = fs.readdirSync(downloadPath);\nfor (const file of oldFiles) {\n  fs.unlinkSync(path.join(downloadPath, file));\n}\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "9692ddc7-615a-4476-994e-0ab1dafaa60b",
+              "parentUUID": "a8a257ce-0476-4741-b4ba-680cdc98800a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should resize multiple images and download output",
+              "fullTitle": "TC08 - Batch Resize Images (640x480) should resize multiple images and download output",
+              "timedOut": false,
+              "duration": 12339,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate Resize → Bulk Resize\n  await page.click('text/Resize');\n  await page.waitForSelector('text/Bulk Resize');\n  await page.click('text/Bulk Resize');\n  console.log(\"Navigated to Batch Resize\");\n  await new Promise(r => setTimeout(r, 3000));\n  // Step 3: Upload images\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/img1.jpg'),\n    path.resolve('./test-files/img2.jpg'),\n    path.resolve('./test-files/img3.jpg')\n  );\n  console.log(\"3 images uploaded\");\n  await page.waitForFunction(() => {\n    return document.body.innerText.includes('img1.jpg');\n  });\n  // Step 4: Set dimensions\n  const inputs = await page.$$('input[type=\"number\"]');\n  await inputs[0].click({ clickCount: 3 });\n  await inputs[0].type('640');\n  await inputs[1].click({ clickCount: 3 });\n  await inputs[1].type('480');\n  console.log(\"Dimensions set\");\n  // Step 5: Capture BEFORE download\n  const before = fs.readdirSync(downloadPath);\n  await page.evaluate(() => {\n    const btns = Array.from(document.querySelectorAll('button'));\n    const btn = btns.find(b => b.innerText.includes('Process'));\n    if (btn) btn.click();\n  });\n  console.log(\"Processing started\");\n  await new Promise(r => setTimeout(r, 8000));\n  // Step 6: Validate download\n  const after = fs.readdirSync(downloadPath);\n  const newFiles = after.filter(f => !before.includes(f));\n  // Screenshot (always capture)\n  await page.screenshot({\n    path: 'screenshots/TC08_BatchResize.png',\n    fullPage: true\n  });\n  console.log(\"📸 Screenshot captured\");\n  // Assertion\n  assert.ok(newFiles.length > 0, \"Download failed\");\n  console.log(\"Downloaded files:\", newFiles);\n  console.log(\"✅ TC08 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC08_BatchResize_FAIL.png',\n    fullPage: true\n  });\n  console.log(\"❌ TC08 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "91720980-114d-4b21-8dd1-abe225dd08f9",
+              "parentUUID": "a8a257ce-0476-4741-b4ba-680cdc98800a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "91720980-114d-4b21-8dd1-abe225dd08f9"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12339,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 50000
+        },
+        {
+          "uuid": "ee96208d-c6a9-4a01-98e3-701dfaf9c70d",
+          "title": "TC09 - Invalid Dimensions in Batch Resize",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC09_Invalid_Dimensions_in_Bulk_Resize.test.js",
+          "file": "\\tests\\TC09_Invalid_Dimensions_in_Bulk_Resize.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC09 - Invalid Dimensions in Batch Resize\"",
+              "fullTitle": "TC09 - Invalid Dimensions in Batch Resize \"before all\" hook in \"TC09 - Invalid Dimensions in Batch Resize\"",
+              "timedOut": false,
+              "duration": 5,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "d1654aa3-a195-4229-9446-6a9aaacb8b93",
+              "parentUUID": "ee96208d-c6a9-4a01-98e3-701dfaf9c70d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should NOT allow resize when dimensions are ≤ 0",
+              "fullTitle": "TC09 - Invalid Dimensions in Batch Resize should NOT allow resize when dimensions are ≤ 0",
+              "timedOut": false,
+              "duration": 9369,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open site\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to Bulk Resize\n  await page.click('text/Resize');\n  await page.waitForSelector('text/Bulk Resize');\n  await page.click('text/Bulk Resize');\n  console.log(\"Navigated to Bulk Resize\");\n  await new Promise(r => setTimeout(r, 3000));\n  // Step 3: Upload images\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/img1.jpg'),\n    path.resolve('./test-files/img2.jpg')\n  );\n  console.log(\"Images uploaded\");\n  await page.waitForFunction(() =>\n    document.body.innerText.includes('img1.jpg')\n  );\n  // Step 4: Enter INVALID values\n  const inputs = await page.$$('input[type=\"number\"]');\n  await inputs[0].click({ clickCount: 3 });\n  await inputs[0].type('0');\n  await inputs[1].click({ clickCount: 3 });\n  await inputs[1].type('-100');\n  console.log(\"Invalid dimensions entered\");\n  // Step 5: Capture BEFORE\n  const before = fs.readdirSync(downloadPath);\n  await page.evaluate(() => {\n    const btns = Array.from(document.querySelectorAll('button'));\n    const btn = btns.find(b => b.innerText.includes('Process'));\n    if (btn) btn.click();\n  });\n  console.log(\"Process button clicked\");\n  await new Promise(r => setTimeout(r, 5000));\n  // Step 6: Check downloads\n  const after = fs.readdirSync(downloadPath);\n  const newFiles = after.filter(f => !before.includes(f));\n  console.log(\"📸 Screenshot captured\");\n  // Assertion (NEGATIVE TEST)\n  assert.ok(newFiles.length === 0, \"System allowed invalid dimensions\");\n  // Screenshot ONLY if PASS\n  await page.screenshot({\n    path: 'screenshots/TC09_Invalid_Dimensions.png',\n    fullPage: true\n  });\n  console.log(\"📸 Screenshot captured\");\n  console.log(\"✅ PASS: Invalid dimensions correctly rejected\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC09_Invalid_Dimensions_FAIL.png',\n    fullPage: true\n  });\n  console.log(\"❌ TC09 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {
+                "message": "AssertionError: System allowed invalid dimensions",
+                "estack": "AssertionError [ERR_ASSERTION]: System allowed invalid dimensions\n    at Context.<anonymous> (tests\\TC09_Invalid_Dimensions_in_Bulk_Resize.test.js:99:14)",
+                "diff": "- false\n+ true\n"
+              },
+              "uuid": "a5cc17aa-b51d-4c53-844b-eab7c10ffe99",
+              "parentUUID": "ee96208d-c6a9-4a01-98e3-701dfaf9c70d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "a5cc17aa-b51d-4c53-844b-eab7c10ffe99"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 9369,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "07f49fde-2ec4-49b3-b064-18c55ded4612",
+          "title": "TC10 - Image Enlarger",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC10_Image_Enlarger.test.js",
+          "file": "\\tests\\TC10_Image_Enlarger.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC10 - Image Enlarger\"",
+              "fullTitle": "TC10 - Image Enlarger \"before all\" hook in \"TC10 - Image Enlarger\"",
+              "timedOut": false,
+              "duration": 5,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Create download folder\nif (!fs.existsSync(downloadPath)) {\n    fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n    fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n    behavior: 'allow',\n    downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "71b85db9-577a-43ec-bc43-b580da45f7fa",
+              "parentUUID": "07f49fde-2ec4-49b3-b064-18c55ded4612",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should enlarge image using slider and download PNG",
+              "fullTitle": "TC10 - Image Enlarger should enlarge image using slider and download PNG",
+              "timedOut": false,
+              "duration": 11260,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n    // Step 1: Open homepage\n    await page.goto('https://www.pixelssuite.com/', {\n        waitUntil: 'networkidle2',\n    });\n    console.log(\"Homepage loaded\");\n    // Step 2: Navigate Resize → Image Enlarger\n    await page.click('text/Resize');\n    await page.waitForSelector('text/Image Enlarger');\n    await page.click('text/Image Enlarger');\n    console.log(\"Navigated to Image Enlarger\");\n    await new Promise(r => setTimeout(r, 3000));\n    // Step 3: Upload image\n    await page.waitForSelector('input[type=\"file\"]');\n    const fileInput = await page.$('input[type=\"file\"]');\n    await fileInput.uploadFile(\n        path.resolve('./test-files/sample.jpg')\n    );\n    console.log(\"Image uploaded\");\n    //Wait for slider (correct sync point)\n    await page.waitForSelector('input[type=\"range\"]');\n    console.log(\"UI ready after upload\");\n    // Step 4: Move slider (REAL USER INTERACTION)\n    await page.evaluate(() => {\n        const slider = document.querySelector('input[type=\"range\"]');\n        const nativeInputValueSetter = Object.getOwnPropertyDescriptor(\n            window.HTMLInputElement.prototype,\n            \"value\"\n        ).set;\n        nativeInputValueSetter.call(slider, 400);\n        slider.dispatchEvent(new Event('input', { bubbles: true }));\n    });\n    console.log(\"Slider moved\");\n    await new Promise(r => setTimeout(r, 2000));\n    // Step 5: Validate scale changed\n    const scaleText = await page.evaluate(() => {\n        const el = Array.from(document.querySelectorAll('span'))\n            .find(s => s.innerText.includes('%'));\n        return el ? el.innerText : null;\n    });\n    console.log(\"Detected scale:\", scaleText);\n    assert.ok(scaleText !== '200%', \"Scale did not change\");\n    // Step 6: Capture BEFORE download\n    const before = fs.readdirSync(downloadPath);\n    // Click Download\n    await page.evaluate(() => {\n        const btns = Array.from(document.querySelectorAll('button'));\n        const btn = btns.find(b => b.innerText.includes('Download PNG'));\n        if (btn) btn.click();\n        else throw new Error(\"Download button not found\");\n    });\n    console.log(\"Download clicked\");\n    await new Promise(r => setTimeout(r, 5000));\n    // Step 7: Validate download\n    const after = fs.readdirSync(downloadPath);\n    const newFiles = after.filter(f => !before.includes(f));\n    // Screenshot (only once)\n    await page.screenshot({\n        path: 'screenshots/TC10_Image_Enlarger.png',\n        fullPage: true\n    });\n    console.log(\"📸 Screenshot captured\");\n    assert.ok(newFiles.length > 0, \"Download failed\");\n    console.log(\"Downloaded file:\", newFiles[0]);\n    console.log(\"✅ TC10 PASS\");\n} catch (err) {\n    await page.screenshot({\n        path: 'screenshots/TC10_Image_Enlarger_FAIL.png',\n        fullPage: true\n    });\n    console.log(\"❌ TC10 FAIL:\", err.message);\n    throw err;\n}",
+              "err": {},
+              "uuid": "8687f05e-0745-46c9-ab0f-3761762dcb00",
+              "parentUUID": "07f49fde-2ec4-49b3-b064-18c55ded4612",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8687f05e-0745-46c9-ab0f-3761762dcb00"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11260,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "104ce042-4585-48d0-b4ad-839d31ee70e3",
+          "title": "TC11 - Image Enlarger (Max Scale 800%)",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC11_Image_Enlarger_MAX_Scale.test.js",
+          "file": "\\tests\\TC11_Image_Enlarger_MAX_Scale.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC11 - Image Enlarger (Max Scale 800%)\"",
+              "fullTitle": "TC11 - Image Enlarger (Max Scale 800%) \"before all\" hook in \"TC11 - Image Enlarger (Max Scale 800%)\"",
+              "timedOut": false,
+              "duration": 3,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "7591c35f-72f9-490e-ba0b-09bc8b7e4c4b",
+              "parentUUID": "104ce042-4585-48d0-b4ad-839d31ee70e3",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should enlarge image to maximum 800% and download PNG",
+              "fullTitle": "TC11 - Image Enlarger (Max Scale 800%) should enlarge image to maximum 800% and download PNG",
+              "timedOut": false,
+              "duration": 15552,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to Image Enlarger\n  await page.click('text/Resize');\n  await page.waitForSelector('text/Image Enlarger');\n  await page.click('text/Image Enlarger');\n  console.log(\"Navigated to Image Enlarger\");\n  await new Promise(r => setTimeout(r, 3000));\n  // Step 3: Upload image\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/sample.jpg')\n  );\n  console.log(\"Image uploaded\");\n  // Wait for UI\n  await page.waitForSelector('input[type=\"range\"]');\n  // Step 4: Set slider to MAX (800%) using native setter\n  await page.evaluate(() => {\n    const slider = document.querySelector('input[type=\"range\"]');\n    const nativeSetter = Object.getOwnPropertyDescriptor(\n      window.HTMLInputElement.prototype,\n      \"value\"\n    ).set;\n    nativeSetter.call(slider, 800);\n    slider.dispatchEvent(new Event('input', { bubbles: true }));\n  });\n  console.log(\"Slider set to 800%\");\n  // Wait until UI reflects 800%\n  await page.waitForFunction(() => {\n    return document.body.innerText.includes('800%');\n  }, { timeout: 10000 });\n  // Wait for canvas to be ready\n  await page.waitForSelector('canvas', { timeout: 10000 });\n  // Wait until canvas has actual rendered pixels\n  await page.waitForFunction(() => {\n    const canvas = document.querySelector('canvas');\n    if (!canvas) return false;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return false;\n    const pixel = ctx.getImageData(0, 0, 1, 1).data;\n    return pixel[3] !== 0;\n  }, { timeout: 15000 });\n  console.log(\"Canvas rendering completed\");\n  // Extra wait for heavy processing\n  await new Promise(r => setTimeout(r, 5000));\n  // Step 5: Validate scale = 800%\n  const scaleText = await page.evaluate(() => {\n    const el = Array.from(document.querySelectorAll('span'))\n      .find(s => s.innerText.includes('%'));\n    return el ? el.innerText : null;\n  });\n  console.log(\"Detected scale:\", scaleText);\n  assert.ok(scaleText === '800%', \"Scale is not set to 800%\");\n  // Step 6: Validate dimension increased\n  const dimensionCheck = await page.evaluate(() => {\n    return document.body.innerText.includes('New:');\n  });\n  assert.ok(dimensionCheck, \"Dimension not updated\");\n  // Step 7: Capture BEFORE download\n  const before = fs.readdirSync(downloadPath);\n  // Click Download\n  await page.evaluate(() => {\n    const btns = Array.from(document.querySelectorAll('button'));\n    const btn = btns.find(b => b.innerText.includes('Download PNG'));\n    if (btn) btn.click();\n    else throw new Error(\"Download button not found\");\n  });\n  console.log(\"Download clicked\");\n  await new Promise(r => setTimeout(r, 6000));\n  // Step 8: Validate download\n  const after = fs.readdirSync(downloadPath);\n  const newFiles = after.filter(f => !before.includes(f));\n  assert.ok(newFiles.length > 0, \"Download failed at 800%\");\n  const filePath = path.join(downloadPath, newFiles[0]);\n  const stats = fs.statSync(filePath);\n  assert.ok(stats.size > 5000, \"Downloaded image is invalid (blank)\");\n  console.log(\"Downloaded file:\", newFiles[0]);\n  console.log(\"File size:\", stats.size);\n  // Screenshot\n  await page.screenshot({\n    path: 'screenshots/TC11_Max_800.png',\n    fullPage: true\n  });\n  console.log(\"📸 Screenshot captured\");\n  console.log(\"✅ TC11 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC11_Max_800_FAIL.png',\n    fullPage: true\n  });\n  console.log(\"❌ TC11 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "a676afbb-59a0-439e-b8bd-8cc6ffc6b3a0",
+              "parentUUID": "104ce042-4585-48d0-b4ad-839d31ee70e3",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a676afbb-59a0-439e-b8bd-8cc6ffc6b3a0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 15552,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "eed70cc4-bc4f-40d6-b6d7-833f87bfd4dc",
+          "title": "TC12 - Crop WebP Functionality",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC12_Crop_WebP.test.js",
+          "file": "\\tests\\TC12_Crop_WebP.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC12 - Crop WebP Functionality\"",
+              "fullTitle": "TC12 - Crop WebP Functionality \"before all\" hook in \"TC12 - Crop WebP Functionality\"",
+              "timedOut": false,
+              "duration": 7,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n  fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n  fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n  behavior: 'allow',\n  downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "0b0a3169-bedb-4752-8eb0-b1b65359e4c0",
+              "parentUUID": "eed70cc4-bc4f-40d6-b6d7-833f87bfd4dc",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should crop WebP image and download successfully",
+              "fullTitle": "TC12 - Crop WebP Functionality should crop WebP image and download successfully",
+              "timedOut": false,
+              "duration": 10189,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n  // Step 1: Open homepage\n  await page.goto('https://www.pixelssuite.com/', {\n    waitUntil: 'networkidle2',\n  });\n  console.log(\"Homepage loaded\");\n  // Step 2: Navigate to Crop WebP\n  await page.click('text/Crop');\n  await page.waitForSelector('text/Crop WebP');\n  await page.click('text/Crop WebP');\n  console.log(\"Navigated to Crop WebP\");\n  await new Promise(r => setTimeout(r, 3000));\n  // Step 3: Upload image\n  await page.waitForSelector('input[type=\"file\"]');\n  const fileInput = await page.$('input[type=\"file\"]');\n  await fileInput.uploadFile(\n    path.resolve('./test-files/sample_crop.webp')\n  );\n  console.log(\"Image uploaded\");\n  // Step 4: Wait for canvas (IMPORTANT)\n  await page.waitForSelector('canvas', { timeout: 10000 });\n  await page.waitForFunction(() => {\n    const canvas = document.querySelector('canvas');\n    if (!canvas) return false;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return false;\n    const pixel = ctx.getImageData(0, 0, 1, 1).data;\n    return pixel[3] !== 0;\n  });\n  console.log(\"Canvas ready\");\n  // Step 5: Enter crop values (based on your UI)\n  const inputs = await page.$$('input[type=\"number\"]');\n  // X\n  await inputs[0].click({ clickCount: 3 });\n  await inputs[0].type('1000');\n  // Y\n  await inputs[1].click({ clickCount: 3 });\n  await inputs[1].type('300');\n  // Width\n  await inputs[2].click({ clickCount: 3 });\n  await inputs[2].type('2000');\n  // Height\n  await inputs[3].click({ clickCount: 3 });\n  await inputs[3].type('2000');\n  console.log(\"Crop values entered\");\n  // Step 6: Wait for preview update\n  await new Promise(r => setTimeout(r, 4000));\n  // Optional: verify preview updated\n  const previewCheck = await page.evaluate(() => {\n    return document.body.innerText.includes('Width');\n  });\n  assert.ok(previewCheck, \"Preview not updated\");\n  // Step 7: Capture BEFORE download\n  const before = fs.readdirSync(downloadPath);\n  // Step 8: Click Download\n  await page.evaluate(() => {\n    const btns = Array.from(document.querySelectorAll('button'));\n    const btn = btns.find(b => b.innerText.includes('Download'));\n    if (btn) btn.click();\n    else throw new Error(\"Download button not found\");\n  });\n  console.log(\"Download clicked\");\n  // Step 9: Wait for download\n  let downloadedFile = null;\n  for (let i = 0; i < 15; i++) {\n    const files = fs.readdirSync(downloadPath);\n    const newFile = files.find(f => !before.includes(f));\n    if (newFile) {\n      downloadedFile = newFile;\n      break;\n    }\n    await new Promise(r => setTimeout(r, 1000));\n  }\n  // Screenshot\n  await page.screenshot({\n    path: 'screenshots/TC12_Crop_WebP.png',\n    fullPage: true\n  });\n  console.log(\"📸 Screenshot captured\");\n  // Assertions\n  assert.ok(downloadedFile, \"Download failed\");\n  const filePath = path.join(downloadPath, downloadedFile);\n  const stats = fs.statSync(filePath);\n  assert.ok(stats.size > 5000, \"Downloaded file is invalid\");\n  console.log(\"Downloaded file:\", downloadedFile);\n  console.log(\"File size:\", stats.size);\n  console.log(\"✅ TC12 PASS\");\n} catch (err) {\n  await page.screenshot({\n    path: 'screenshots/TC12_Crop_WebP_FAIL.png',\n    fullPage: true\n  });\n  console.log(\"❌ TC12 FAIL:\", err.message);\n  throw err;\n}",
+              "err": {},
+              "uuid": "8091a92d-8b0c-49f9-8925-1e6a4291ff76",
+              "parentUUID": "eed70cc4-bc4f-40d6-b6d7-833f87bfd4dc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8091a92d-8b0c-49f9-8925-1e6a4291ff76"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 10189,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        },
+        {
+          "uuid": "d7a4a520-09cc-4100-b112-23233eeae077",
+          "title": "TC13 - GIF Compressor Functionality",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC13_GIF_Compressor.test.js",
+          "file": "\\tests\\TC13_GIF_Compressor.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC13 - GIF Compressor Functionality\"",
+              "fullTitle": "TC13 - GIF Compressor Functionality \"before all\" hook in \"TC13 - GIF Compressor Functionality\"",
+              "timedOut": false,
+              "duration": 6,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n    fs.mkdirSync(downloadPath);\n}\n// Clear old downloads\nfs.readdirSync(downloadPath).forEach(file => {\n    fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n    behavior: 'allow',\n    downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "79ba68ef-763d-44f2-8b1d-9148c8f5d748",
+              "parentUUID": "d7a4a520-09cc-4100-b112-23233eeae077",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should compress GIF and download successfully",
+              "fullTitle": "TC13 - GIF Compressor Functionality should compress GIF and download successfully",
+              "timedOut": false,
+              "duration": 7638,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n    // Step 1: Open homepage\n    await page.goto('https://www.pixelssuite.com/', {\n        waitUntil: 'networkidle2',\n    });\n    console.log(\"Homepage loaded\");\n    // Step 2: Navigate to GIF Compressor\n    await page.click('text/Compress');\n    await page.waitForSelector('text/GIF Compressor');\n    await page.click('text/GIF Compressor');\n    console.log(\"Navigated to GIF Compressor\");\n    await new Promise(r => setTimeout(r, 3000));\n    // Step 3: Upload GIF\n    await page.waitForSelector('input[type=\"file\"]');\n    const fileInput = await page.$('input[type=\"file\"]');\n    await fileInput.uploadFile(\n        path.resolve('./test-files/sample_gif.gif')\n    );\n    console.log(\"GIF uploaded\");\n    // Step 4: Wait for preview\n    await page.waitForSelector('img[alt=\"preview\"]', { timeout: 15000 });\n    // Ensure image is fully loaded\n    await page.waitForFunction(() => {\n        const img = document.querySelector('img[alt=\"preview\"]');\n        return img && img.complete && img.naturalWidth > 0;\n    });\n    console.log(\"Preview image loaded\");\n    // Step 5: Select Optimization (O2)\n    const radios = await page.$$('input[type=\"radio\"]');\n    await radios[1].click(); // O2\n    console.log(\"Optimization set to O2\");\n    // Step 6: Adjust Colors slider → 180\n    await page.evaluate(() => {\n        const sliders = document.querySelectorAll('input[type=\"range\"]');\n        const colorsSlider = sliders[0];\n        const nativeSetter = Object.getOwnPropertyDescriptor(\n            window.HTMLInputElement.prototype,\n            \"value\"\n        ).set;\n        nativeSetter.call(colorsSlider, 180);\n        colorsSlider.dispatchEvent(new Event('input', { bubbles: true }));\n    });\n    console.log(\"Colors set to 180\");\n    // Step 7: Adjust Lossy slider → 60\n    await page.evaluate(() => {\n        const sliders = document.querySelectorAll('input[type=\"range\"]');\n        const lossySlider = sliders[1];\n        const nativeSetter = Object.getOwnPropertyDescriptor(\n            window.HTMLInputElement.prototype,\n            \"value\"\n        ).set;\n        nativeSetter.call(lossySlider, 60);\n        lossySlider.dispatchEvent(new Event('input', { bubbles: true }));\n    });\n    console.log(\"Lossy set to 60\");\n    await new Promise(r => setTimeout(r, 2000));\n    // Step 8: Click Compress\n    await page.evaluate(() => {\n        const btns = Array.from(document.querySelectorAll('div.space-y-3 button'));\n        const target = btns.find(b => b.innerText.trim() === 'Compress');\n        if (!target) throw new Error(\"Correct Compress button not found\");\n        target.click();\n    });\n    console.log(\"Correct Compress button clicked\");\n    // Step 9: Wait for compressed output\n    await page.waitForFunction(() => {\n        const images = Array.from(document.querySelectorAll('img'));\n        return images.some(img =>\n            img.src.startsWith('blob:') &&\n            img.complete &&\n            img.naturalWidth > 0\n        );\n    }, { timeout: 20000 });\n    console.log(\"Compression completed\");\n    // Step 10: Capture BEFORE download\n    const before = fs.readdirSync(downloadPath);\n    // Step 11: Click Download GIF\n    // Wait for Download GIF button\n    await page.waitForFunction(() => {\n        return Array.from(document.querySelectorAll('button'))\n            .some(b => b.innerText.includes('Download GIF'));\n    }, { timeout: 15000 });\n    await page.evaluate(() => {\n        const btn = Array.from(document.querySelectorAll('button'))\n            .find(b => b.innerText.includes('Download GIF'));\n        if (!btn) throw new Error(\"Download button not found\");\n        btn.scrollIntoView();\n        btn.click();\n    });\n    console.log(\"Download clicked\");\n    \n    // Step 12: Wait for download\n    let downloadedFile = null;\n    for (let i = 0; i < 15; i++) {\n        const files = fs.readdirSync(downloadPath);\n        const newFile = files.find(f => !before.includes(f));\n        if (newFile) {\n            downloadedFile = newFile;\n            break;\n        }\n        await new Promise(r => setTimeout(r, 1000));\n    }\n    // Screenshot\n    await page.screenshot({\n        path: 'screenshots/TC13_GIF_Compressor.png',\n        fullPage: true\n    });\n    console.log(\"📸 Screenshot captured\");\n    // Assertions\n    assert.ok(downloadedFile, \"Download failed\");\n    const filePath = path.join(downloadPath, downloadedFile);\n    const stats = fs.statSync(filePath);\n    assert.ok(stats.size > 5000, \"Downloaded file is invalid\");\n    console.log(\"Downloaded file:\", downloadedFile);\n    console.log(\"File size:\", stats.size);\n    console.log(\"✅ TC13 PASS\");\n} catch (err) {\n    await page.screenshot({\n        path: 'screenshots/TC13_GIF_Compressor_FAIL.png',\n        fullPage: true\n    });\n    console.log(\"❌ TC13 FAIL:\", err.message);\n    throw err;\n}",
+              "err": {},
+              "uuid": "5174b566-bff8-4345-bbc4-390b264030d3",
+              "parentUUID": "d7a4a520-09cc-4100-b112-23233eeae077",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5174b566-bff8-4345-bbc4-390b264030d3"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 7638,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 50000
+        },
+        {
+          "uuid": "5df4e25e-6c0f-4bad-958a-93453f84a667",
+          "title": "TC14 - To PNG Image Converter",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC14_To_PNG_Image_Converter.test.js",
+          "file": "\\tests\\TC14_To_PNG_Image_Converter.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC14 - To PNG Image Converter\"",
+              "fullTitle": "TC14 - To PNG Image Converter \"before all\" hook in \"TC14 - To PNG Image Converter\"",
+              "timedOut": false,
+              "duration": 3,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Setup download folder\nif (!fs.existsSync(downloadPath)) {\n    fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n    fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable downloads\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n    behavior: 'allow',\n    downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "8a564974-4091-4e11-ac28-a481847ce954",
+              "parentUUID": "5df4e25e-6c0f-4bad-958a-93453f84a667",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should convert image to PDF and download file",
+              "fullTitle": "TC14 - To PNG Image Converter should convert image to PDF and download file",
+              "timedOut": false,
+              "duration": 4002,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\ntry {\n    // Step 1: Open homepage\n    await page.goto('https://www.pixelssuite.com', { waitUntil: 'networkidle2' });\n    console.log(\"Homepage loaded\");\n    // Step 2: Click Image Converter dropdown\n    await page.click('text/Image Converter');\n    await page.waitForSelector('text/To PNG');\n    await page.click('text/To PNG');\n    console.log(\"Navigated to To PNG\");\n    // Step 3: Upload image\n    await page.waitForSelector('input[type=\"file\"]');\n    const fileInput = await page.$('input[type=\"file\"]');\n    await fileInput.uploadFile(path.resolve('./test-files/sample.jpg'));\n    console.log(\"Image uploaded\");\n    // Step 5: Click Download\n    await page.waitForSelector('text/Download');\n    await page.click('text/Download');\n    console.log(\"Download clicked\");\n    // Step 9: Wait for download\n    await new Promise(resolve => setTimeout(resolve, 3000));\n    // Step 6: Verify PNG download\n    const files = fs.readdirSync(downloadPath);\n    const PNGFile = files.find(file => file.endsWith('.png'));\n    // Screenshot\n    await page.screenshot({\n        path: 'screenshots/TC14_ToPNG.png',\n        fullPage: true\n    });\n    console.log(\"📸 Screenshot captured\");\n    // Assertion\n    assert.ok(PNGFile, \"PNG file not downloaded\");\n    // assert.ok(stats.size > 5000, \"Downloaded file is invalid\");\n    console.log(\"Downloaded file:\", PNGFile);\n    // console.log(\"File size:\", stats.size);\n    console.log(\"✅ TC14 PASS\");\n} catch (err) {\n    await page.screenshot({\n        path: 'screenshots/TC14_ToPNG_FAIL.png',\n        fullPage: true\n    });\n    console.log(\"❌ TC14 FAIL:\", err.message);\n    throw err;\n}",
+              "err": {},
+              "uuid": "ed87464f-1bef-47a3-91c0-e3453676ac1d",
+              "parentUUID": "5df4e25e-6c0f-4bad-958a-93453f84a667",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ed87464f-1bef-47a3-91c0-e3453676ac1d"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4002,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        },
+        {
+          "uuid": "d47949a4-f61e-417c-9ded-4d445001c32c",
+          "title": "TC15 - Meme Generator",
+          "fullFile": "D:\\Y4S1\\SQA\\Assignment\\SQA-Puppeteer-Tests\\tests\\TC15_Meme_Generator.test.js",
+          "file": "\\tests\\TC15_Meme_Generator.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"TC15 - Meme Generator\"",
+              "fullTitle": "TC15 - Meme Generator \"before all\" hook in \"TC15 - Meme Generator\"",
+              "timedOut": false,
+              "duration": 3,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n// Ensure download folder exists\nif (!fs.existsSync(downloadPath)) {\n    fs.mkdirSync(downloadPath);\n}\n// Clear old files\nfs.readdirSync(downloadPath).forEach(file => {\n    fs.unlinkSync(path.join(downloadPath, file));\n});\n// Enable download behavior\nconst client = await page.target().createCDPSession();\nawait client.send('Page.setDownloadBehavior', {\n    behavior: 'allow',\n    downloadPath: downloadPath,\n});",
+              "err": {},
+              "uuid": "9d9bf9bf-152e-422a-93b3-400f10548825",
+              "parentUUID": "d47949a4-f61e-417c-9ded-4d445001c32c",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should generate meme and download PNG",
+              "fullTitle": "TC15 - Meme Generator should generate meme and download PNG",
+              "timedOut": false,
+              "duration": 2939,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const page = global.page;\n        try {\n            // STEP 1: Open site\n            await page.goto('https://www.pixelssuite.com', { waitUntil: 'networkidle2' });\n            console.log(\"Homepage loaded\");\n            // STEP 2: Open \"More\" dropdown\n            await page.click('text/More');\n            await page.waitForSelector('text/Meme Generator');\n            await page.click('text/Meme Generator');\n            console.log(\"Navigated to Meme Generator\");\n            // STEP 4: Upload image\n            await page.waitForSelector('input[type=\"file\"]');\n            const fileInput = await page.$('input[type=\"file\"]');\n            await fileInput.uploadFile(path.resolve('./test-files/cat_for_meme.jpg'));\n            console.log(\"Image uploaded\");\n            // STEP 5: Enter Top Text\n            await page.waitForSelector('input');\n            const inputs = await page.$$('input');\n            await inputs[1].type(\"WHEN YOU TURN YOUR CAMERA ON BY MISTAKE\");\n            console.log(\"Top text entered\");\n            // STEP 6: Enter Bottom Text\n            await inputs[2].type(\"AND EVERYONE IS ALREADY LOOKING\");\n            console.log(\"Bottom text entered\");\n            // STEP 7: Set Font Size (range input)\n            const sliders = await page.$$('input[type=\"range\"]');\n            // Font size\n            await page.evaluate(() => {\n                const sliders = Array.from(document.querySelectorAll('input[type=\"range\"]'));\n                const fontSlider = sliders.find(slider =>\n                    slider.closest('div').innerText.includes('Font size')\n                );\n                if (!fontSlider) throw new Error(\"Font size slider not found\");\n                const nativeSetter = Object.getOwnPropertyDescriptor(\n                    window.HTMLInputElement.prototype,\n                    \"value\"\n                ).set;\n                nativeSetter.call(fontSlider, 62);\n                fontSlider.dispatchEvent(new Event('input', { bubbles: true }));\n            });\n            console.log(\"Font size set to 62\");\n            await page.waitForFunction(() => {\n                const sliders = Array.from(document.querySelectorAll('input[type=\"range\"]'));\n                const fontSlider = sliders.find(slider =>\n                    slider.closest('div').innerText.includes('Font size')\n                );\n                return fontSlider && fontSlider.value === \"62\";\n            }, { timeout: 5000 });\n            // Outline\n            await page.evaluate(() => {\n                const sliders = Array.from(document.querySelectorAll('input[type=\"range\"]'));\n                const outlineSlider = sliders.find(slider =>\n                    slider.closest('div').innerText.includes('Outline')\n                );\n                if (!outlineSlider) throw new Error(\"Outline slider not found\");\n                const nativeSetter = Object.getOwnPropertyDescriptor(\n                    window.HTMLInputElement.prototype,\n                    \"value\"\n                ).set;\n                nativeSetter.call(outlineSlider, 10);\n                outlineSlider.dispatchEvent(new Event('input', { bubbles: true }));\n            });\n            console.log(\"Outline set to 10\");\n            await page.waitForFunction(() => {\n                const sliders = Array.from(document.querySelectorAll('input[type=\"range\"]'));\n                const outlineSlider = sliders.find(slider =>\n                    slider.closest('div').innerText.includes('Outline')\n                );\n                return outlineSlider && outlineSlider.value === \"10\";\n            }, { timeout: 5000 });\n            // Padding\n            await page.evaluate(() => {\n                const sliders = Array.from(document.querySelectorAll('input[type=\"range\"]'));\n                const paddingSlider = sliders.find(slider =>\n                    slider.closest('div').innerText.includes('Padding')\n                );\n                if (!paddingSlider) throw new Error(\"Padding slider not found\");\n                const nativeSetter = Object.getOwnPropertyDescriptor(\n                    window.HTMLInputElement.prototype,\n                    \"value\"\n                ).set;\n                nativeSetter.call(paddingSlider, 15);\n                paddingSlider.dispatchEvent(new Event('input', { bubbles: true }));\n            });\n            console.log(\"Padding set to 15\");\n            await page.waitForFunction(() => {\n                const sliders = Array.from(document.querySelectorAll('input[type=\"range\"]'));\n                const paddingSlider = sliders.find(slider =>\n                    slider.closest('div').innerText.includes('Padding')\n                );\n                return paddingSlider && paddingSlider.value === \"15\";\n            }, { timeout: 5000 });\n            // STEP 8: Select JPG from dropdown\n            await page.select('select', 'PNG');\n            console.log(\"Format set to PNG\");\n            // STEP 9: Wait for Download Meme button\n            await page.waitForFunction(() =>\n                Array.from(document.querySelectorAll('button'))\n                    .some(b => b.innerText.includes('Download Meme'))\n            );\n            // STEP 10: Click Download Meme\n            await page.evaluate(() => {\n                const btn = Array.from(document.querySelectorAll('button'))\n                    .find(b => b.innerText.includes('Download Meme'));\n                if (!btn) throw new Error(\"Download Meme button not found\");\n                btn.scrollIntoView();\n                btn.click();\n            });\n            console.log(\"Download clicked\");\n            // STEP 11: Wait for download\n            let downloadedFile = null;\n            for (let i = 0; i < 15; i++) {\n                const files = fs.readdirSync(downloadPath);\n                const file = files.find(f => f.endsWith('.png'));\n                if (file) {\n                    downloadedFile = file;\n                    break;\n                }\n                await new Promise(r => setTimeout(r, 1000));\n            }\n            // Screenshot\n            await page.screenshot({\n                path: 'screenshots/TC15_Meme.png',\n                fullPage: true\n            });\n            console.log(\"📸 Screenshot captured\");\n            // Assertions\n            assert.ok(downloadedFile, \"PNG meme not downloaded\");\n            const filePath = path.join(downloadPath, downloadedFile);\n            const stats = fs.statSync(filePath);\n            assert.ok(stats.size > 5000, \"Downloaded file is too small\");\n            console.log(\"Downloaded file:\", downloadedFile);\n            console.log(\"File size:\", stats.size);\n            console.log(\"✅ TC15 PASS\");\n        } catch (err) {\n            await page.screenshot({\n                path: 'screenshots/TC15_Meme_FAIL.png',\n                fullPage: true\n            });\n            console.log(\"❌ TC15 FAIL:\", err.message);\n            throw err;\n        }",
+              "err": {},
+              "uuid": "50594186-20dd-4a52-935f-730a9b06a492",
+              "parentUUID": "d47949a4-f61e-417c-9ded-4d445001c32c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "50594186-20dd-4a52-935f-730a9b06a492"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2939,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 40000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.5"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
